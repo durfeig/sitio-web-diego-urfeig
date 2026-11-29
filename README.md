@@ -70,7 +70,7 @@ Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/s
 
 - **Se borraron los artículos de `llms-full.txt` en producción:** el `llms-full.txt` del repo no tiene la sección `## Blog`, que se agrega al construir. Hay que reconstruirlo con `python3 scripts/blog/construir.py "<Drive>/Sitio diegourfeig.com/blog" <salida>` y subir `<salida>/llms-full.txt`.
 - **La lista de episodios no cambió un lunes:** revisar el aviso de WhatsApp de la rutina. Si Instagram, Drive o Hostinger fallaron, el sitio queda a propósito con la lista anterior.
-- **La rutina del blog no sube el borrador a la prueba:** la sube con el conector de Hostinger de claude.ai. Si ese conector no está en la sesión de la rutina, el borrador queda en Drive y Diego recibe un WhatsApp con el error. Activar el conector para las tareas programadas y volver a correr la rutina (pasó el 24/11 con el ep37).
+- **La rutina del blog no sube el borrador a la prueba:** la sube con el conector de Hostinger de claude.ai. Si ese conector no está en la sesión de la rutina, el borrador queda en Drive y Diego recibe un WhatsApp con el error. Activar el conector para las tareas programadas y volver a correr la rutina (pasó el 24/11 con el ep37: siguió sin conector hasta el 27/11 y la corrida del 28/11 lo subió).
 - **Un borrador del blog no se publica:** el OK tiene que empezar con «OK blog» y llegar después de la última edición del `.md`.
 
 - **Un archivo da 404 justo después de subirlo:** suele ser el CDN de Hostinger. Recargar a los pocos segundos.
