@@ -1,5 +1,14 @@
 # Notas
 
+## 2026-11-28
+
+### Corridas de la rutina del blog del 27 y 28/11 (sesiones 1514d225 y 3d662d16)
+
+- **27/11:** sin «OK blog» nuevo por WhatsApp, así que no se publicó nada ni se buscó episodio nuevo (con el #37 esperando, `pendientes.py` no elige otro). El borrador del #37 seguía sin estar en la prueba (`nuevo.diegourfeig.com/blog/agente-de-ia-maneja-tu-casa-por-wifi/` daba 404) porque el conector de Hostinger no estaba en la sesión. No se le escribió a Diego.
+- **28/11:** el conector de Hostinger sí estuvo disponible. La rutina reconstruyó el sitio de prueba y subió el borrador del #37; la página carga con el título correcto. El video y la portada del episodio ya estaban en los dos sitios. Diego recibió el link por WhatsApp.
+- Queda resuelto el pendiente del 24/11 de subir el #37 a la prueba. **Pendiente:** el «OK blog 37» de Diego para pasarlo al sitio titular.
+- La revisión mensual de datos no tocaba (la última fue el 23/11).
+
 ## 2026-11-24
 
 ### Guía de voz para el blog (sesión 1a1d76b0, repo `durfeig/ia-en-1-minuto`)
