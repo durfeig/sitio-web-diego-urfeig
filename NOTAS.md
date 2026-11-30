@@ -1,5 +1,16 @@
 # Notas
 
+## 2026-11-29
+
+### Corrida de la rutina del blog del 29/11 (sesión 533754d4)
+
+- Diego aprobó el #37 el 28/11 con «OK blog 37». La rutina lo marcó publicado, reconstruyó los dos sitios y verificó que `diegourfeig.com/blog/agente-de-ia-maneja-tu-casa-por-wifi/` responde con el título. El blog queda con 8 artículos.
+- Borrador nuevo: #28 «El juez» → `blog/ep28-puede-un-agente-de-ia-evaluarse-a-si-mismo.md` en Drive, subido a `nuevo.diegourfeig.com/blog/puede-un-agente-de-ia-evaluarse-a-si-mismo/`. Se recortó porque pasaba de 900 palabras.
+- **Fuentes del #28:** el paper de DeepMind sobre autocorrección (2024, con el año en el texto). Para mostrar que los jueces favorecen lo propio, la rutina cambió el paper de 2024 que traía la ficha por uno de abril de 2026; también usa el trabajo de Google y ETH Zürich de EMNLP 2026. La cita es textual del video.
+- Quedó afuera lo marcado «Para confirmar» en la ficha: el ejemplo del agente de pauta de Ukelele y la pregunta sobre el presupuesto que aprobó el cliente.
+- Diego recibió un solo WhatsApp con las dos novedades. La revisión mensual no tocaba (la última fue el 23/11).
+- **Pendiente:** el «OK blog 28» de Diego, y que revise el cambio de fuente (paper de abril de 2026 en lugar del de la ficha).
+
 ## 2026-11-28
 
 ### Corridas de la rutina del blog del 27 y 28/11 (sesiones 1514d225 y 3d662d16)
