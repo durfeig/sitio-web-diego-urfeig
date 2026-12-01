@@ -1,5 +1,16 @@
 # Notas
 
+## 2026-11-30
+
+### Rutina de episodios del 30/11 (sesión 2dadf47b)
+- Los scripts eligieron #28 «El juez» (último episodio, salió el 26/11), #26 «ESP32 y la Fábrica» (9.031 reproducciones) y #04 «IA personal» (4.043). Antes la sección mostraba #37, #26 y #04.
+- Se subió `episodios.json` al sitio principal y a `nuevo/`; no hizo falta preparar videos nuevos. Verificado: el `episodios.json` en línea tiene 28, 26 y 4, y los videos y portadas responden 200.
+- Diego recibió el WhatsApp con la lista nueva y la anterior. No se tocó el repositorio.
+
+### Rutina del blog del 30/11 (sesión c6814faa)
+- Sin aprobaciones nuevas: el borrador del #28 sigue esperando «OK blog 28» (el `.md` es del 29/11 10:38). Mientras haya un borrador esperando, `pendientes.py` no devuelve episodio nuevo, así que no se corrió el scraper de Apify (no cambiaba el resultado y costaba plata).
+- La revisión de vigencia toca en diciembre (la última fue el 23/11). No se publicó nada ni se avisó a Diego.
+
 ## 2026-11-29
 
 ### Corrida de la rutina del blog del 29/11 (sesión 533754d4)
