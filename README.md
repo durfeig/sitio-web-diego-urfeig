@@ -2,7 +2,7 @@
 
 Sitio personal de Diego Urfeig como speaker de IA, agentes y datos. Está pensado para organizadores de eventos y empresas que buscan una charla o un diagnóstico. La idea es que quien entre piense "esta persona sabe de lo que habla" y lo contacte.
 
-Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/speaker-website-design-00e595` (PR #1). Hasta que ese PR se mergee, `main` tiene el sitio viejo.
+Desde el 21/11/2026 el sitio en producción es el rediseño. Los PRs #1 a #8 están juntos en el PR #9 (rama `claude/frosty-mcnulty-3c005a`), abierto el 12/12/2026 y sin mergear. Esa rama es igual a producción en `index.html`, `css/styles.css`, `js/main.js` y `js/scene.js`. Hasta que se mergee, `main` tiene el sitio viejo. Al aprobar el #9 se pueden cerrar los #1 a #8.
 
 ## Qué tiene
 
@@ -14,14 +14,14 @@ Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/s
 - **Episodios** de "IA en 1 minuto": tres, reproducidos en el sitio. La lista se actualiza sola cada semana (ver "Rutinas"). Al 23/11 muestra el #37 (con la marca "Nuevo"), el #26 y el #04.
 - **Blog** (`/blog/`), desde el 23/11/2026: artículos que salen de los episodios y de las charlas, para que ChatGPT, Claude, Gemini y Perplexity citen el sitio. Al 23/11 tiene 7 artículos. El código está en la rama `claude/keen-feynman-daa3da` (PR #3, apilado sobre el #1).
 - **Preguntas frecuentes** (diez), que también van en los datos estructurados.
-- **Diagnóstico gratuito**: cinco preguntas que se responden de a una y llegan por mail.
+- **Diagnóstico gratuito**: cinco preguntas que se responden de a una y llegan por mail. El sitio promete mandar el diagnóstico; hoy el formulario solo le avisa a Diego y nadie tiene asignado armarlo y mandarlo.
 - **Formulario de contacto.**
 
 ## Archivos
 
 | Archivo | Para qué |
 |---|---|
-| `index.html` | Toda la página. Lleva GTM, datos estructurados (persona, sitio, servicios, FAQ) y el lugar marcado para el SmartCode de Probeta. |
+| `index.html` | Toda la página. Lleva GTM, datos estructurados (persona, sitio, servicios, FAQ) y el lugar marcado para el SmartCode de Probeta (el SmartCode real está en la rama `sesion/probeta-smartcode`, sin publicar). |
 | `css/styles.css`, `js/main.js`, `js/scene.js` | Estilos, interacción y medición, escena 3D. Se versionan con `?v=` en `index.html`. |
 | `.htaccess` | Redirección a `www`, HTTPS, caché, compresión, 404 y `noindex` en el subdominio de prueba. |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | SEO y GEO (búsquedas en asistentes de IA). |
@@ -34,8 +34,11 @@ Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/s
 
 ## De dónde lee y dónde escribe
 
-- Los formularios (contacto y diagnóstico) se mandan por Formsubmit (AJAX) al mail personal de Diego. No hay backend propio.
+- Los formularios (contacto y diagnóstico) se mandan por Formsubmit (AJAX) al mail personal de Diego. No hay backend propio. Formsubmit se activó el 12/12/2026 y ese día los dos quedaron probados de punta a punta.
+- **Conteo de consultas:** etiqueta «Consultas sitio» en el Gmail personal de Diego, con el filtro `subject:("Consulta desde diegourfeig.com" OR "Diagnóstico gratuito")`. Al 12/12 el filtro no está creado; lo crea Diego.
 - La medición va al `dataLayer` de Google Tag Manager `GTM-NV3FT6SL`, que carga GA4 `G-K6DN2Y5TMN`. Eventos: `cta_click`, `role_select`, `flow_mode`, `talk_open`, `talk_reserve`, `video_play`, `faq_open`, `diagnostic_start`, `diagnostic_step`, `generate_lead`, `section_view`, `pain_select`. Los botones principales tienen `data-track` fijo (por ejemplo `hero-charla`, `header-reservar`) para apuntarles tests.
+- **Tag Manager, borrador sin publicar (12/12):** 7 cambios, con las etiquetas `GA4 - generate_lead` (con `lead_type` y `lead_topic`) y `GA4 - interacciones del sitio` (los otros 12 eventos, sin parámetros), las dos hacia `G-K6DN2Y5TMN`. Probado en vista previa con los dos formularios. En vivo sigue la versión 2 del 21/04: hasta que Diego publique el borrador, GA4 solo recibe `page_view`, `scroll` y `form_start`. Sobra el activador `Evento - generate_lead`, duplicado y sin uso.
+- **Probeta (tests A/B):** el SmartCode está en la rama `sesion/probeta-smartcode` (commit `620b441`), probado en local y sin publicar. El collector es `c-probeta.diegourfeig.com` y el panel, `probeta.diegourfeig.com`. No se sube mientras Probeta tenga activa la encuesta NPS de prueba, que le aparece a todos los visitantes.
 
 - **Artículos del blog:** viven en Drive, en `Mi unidad/Sitio diegourfeig.com/blog/`, un `.md` por artículo, con `estado: borrador` o `publicado`. Las correcciones de un artículo ya publicado van en `blog/_revisiones/`, con el mismo nombre de archivo, hasta que Diego las aprueba.
 - **Guía de voz del blog:** `Mi unidad/Sitio diegourfeig.com/voz-diego.md` (desde el 24/11). Tono, ritmo, palabras de Diego, qué evitar y ejemplos de antes y después. Está afuera de `blog/` para que no se tome como artículo.
@@ -50,6 +53,7 @@ Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/s
   2. Después redacta el borrador del próximo episodio, lo sube a `nuevo.` y le manda el link.
   3. No hay más de un borrador de episodio a la vez. Los artículos de fondo van aparte.
   4. Un OK cuenta solo si llegó después de la última edición del borrador.
+  5. Si no hay «OK blog» y hay un borrador esperando, no redacta, no corre Apify y no avisa. El OK vale solo por WhatsApp; el de la Mesa de mando no cuenta.
 
 ## Dónde está publicado
 
@@ -77,7 +81,8 @@ Desde el 21/11/2026 el sitio en producción es el rediseño de la rama `claude/s
 - **El sitio no se mueve en el teléfono:** revisar el manejo de `prefers-reduced-motion` en `main.js` y `scene.js`. El video, los flujos de roles, la frase que rota y los puntos del fondo tienen que seguir andando.
 - **El CSS o el JS nuevo no aparece:** falta subir el `?v=`.
 - **Hay que volver al sitio anterior:** el tag `respaldo-sitio-en-vivo-2026-11-21` tiene los archivos como estaban en vivo.
-- **No llegan los formularios:** revisar Formsubmit. El envío real no se probó todavía (ver NOTAS.md).
+- **No llegan los formularios:** Formsubmit pide activar el formulario una vez por dominio. Si el visitante ve «No se pudo enviar», Formsubmit está respondiendo «This form needs Activation»: buscar en el Gmail personal de Diego `in:anywhere formsubmit` (incluye Spam) y apretar «Activate Form». Después de tocar los formularios, mandar una prueba marcada «PRUEBA» a cada uno. Las sesiones de Claude no ven esa casilla: la llegada la confirma Diego.
+- **La rutina del blog falla con «Can't reach the API server (ENOTFOUND)»:** fue un corte de red de la Mac (pasó el 12/12). Corre sola al día siguiente.
 
 ## Dueño
 

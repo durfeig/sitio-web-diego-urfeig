@@ -30,6 +30,10 @@
 - No usar el deploy por archivo comprimido de Hostinger sobre `diegourfeig.com`: pisa todo el contenido.
 - No tocar `main` directo: los cambios van por rama y PR.
 - Para pushear o abrir PRs, usar la cuenta `durfeig` pasando su token solo a ese comando. No cambiar la cuenta activa de `gh`.
+- No mergear a `main`: dejar el PR listo para que lo apruebe Diego.
+- No subir el SmartCode de Probeta a producción sin pausar antes la encuesta NPS de prueba y la campaña `DU-1_Home_Prueba`.
+- No retomar la oficina 3D (rama `claude/ecstatic-antonelli-e78ee1`) hasta tener consultas medidas desde los formularios. No borrar la rama.
+- No tocar los cambios sin commitear del checkout principal (`index.html`, `css/styles.css`, `js/main.js`, `assets/escenario/`): no son de ninguna sesión.
 
 ## Blog
 - El blog es para que los asistentes de IA citen el sitio, no para publicar volumen. Nada de artículos diarios generados de cero: Google penaliza el contenido masivo sin valor propio.
@@ -41,8 +45,17 @@
 - Lo que está en "Para confirmar" en la ficha de un episodio no entra al artículo, ni reescrito.
 - Nada interno de Ukelele en el blog: arquitecturas de agentes de clientes, notas internas, planes ni herramientas internas.
 - Todo va primero a `nuevo.diegourfeig.com` y pasa a producción solo con el OK de Diego.
+- No publicar un borrador sin un «OK blog NN» por WhatsApp. El OK de la Mesa de mando no vale.
 - No subir a producción el `llms-full.txt` del repo tal cual: no tiene la sección Blog. Reconstruirlo con `construir.py`, o tomar el que está en vivo y cambiar solo lo necesario.
 - Antes de subir, comprobar que lo que está en producción coincide con el punto de partida de la rama, para no pisar lo que subió otra sesión.
 
 ## Medición
 - Cada interacción nueva tiene que mandar su evento al `dataLayer` y, si es un botón principal, llevar un `data-track` fijo.
+
+## Formularios y Tag Manager
+- No cambiar el destino ni el servicio de los formularios (Formsubmit al Gmail personal de Diego) sin su OK: es un cambio en producción.
+- Después de tocar los formularios, mandar una prueba marcada «PRUEBA» a cada uno y pedirle a Diego que confirme la llegada. Las sesiones no ven su Gmail personal.
+- No mandar pruebas a clientes ni a terceros.
+- No publicar el contenedor de Tag Manager sin el OK de Diego. Dejarlo en borrador y mostrar qué registró la vista previa.
+- Antes de guardar una etiqueta de GA4, comprobar que el ID es `G-K6DN2Y5TMN`: el autocompletado ofrece otra propiedad.
+- Si otra sesión está editando el mismo contenedor de Tag Manager, frenar y preguntarle a Diego cuál sigue.

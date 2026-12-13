@@ -1,5 +1,56 @@
 # Notas
 
+## 2026-12-13
+
+### Rutina del blog del 13/12 (sesión aebbb160)
+- No publicó ni redactó. No hay «OK blog» por WhatsApp desde el 03/12 y el #28 sigue en borrador desde el 29/11. No corrió Apify ni probó Hostinger, porque no había nada que subir.
+
+## 2026-12-12
+
+### Los PRs #1 a #8 quedaron en uno solo, el #9 (sesión b88af1ce)
+- Se unieron sin conflictos: eran dos líneas que tocan archivos distintos, el sitio y el blog (#1 y #3) y la documentación (#2 y #4 a #8). Son 46 archivos y 25 commits contra `main`, en la rama `claude/frosty-mcnulty-3c005a`. Sin mergear: lo aprueba Diego.
+- La rama es igual a producción en `index.html`, `css/styles.css`, `js/main.js` y `js/scene.js`.
+- Quedan afuera: los artículos del blog y las versiones nuevas de `sitemap.xml`, `llms.txt`, `llms-full.txt` y `episodios.json` (las rutinas los suben directo a Hostinger), la oficina 3D y los cambios sin commitear de `main`.
+- Los PRs #1 a #8 siguen abiertos. Se pueden cerrar al aprobar el #9.
+
+### Formularios probados de punta a punta (sesiones 602f867d, 0d108779 y f310a243)
+- La primera prueba en producción falló en los dos: Formsubmit respondía «This form needs Activation» y el visitante veía «No se pudo enviar». Las consultas enviadas entre el 21/11 y el 12/12 probablemente se perdieron.
+- Diego activó el formulario desde el mail de Formsubmit. Las pruebas siguientes dieron éxito y Diego confirmó que los mails llegaron a su Gmail personal.
+- **Decisión:** seguir con Formsubmit, ya activado. **Descartado:** pasar a Web3Forms (dejó de hacer falta cuando apareció el mail de activación), un webhook propio en n8n (para cuando haya flujo real) y PHP desde Hostinger (el dominio no tiene correo y caería en spam).
+- **Pendiente:** Formsubmit guarda un archivo de 30 días. Para consultarlo hace falta la clave de API que viene en el mail de activación. No se sabe si incluye los envíos previos a la activación.
+
+### Cómo se cuentan las consultas (sesión 0d108779)
+- Diego aceptó contar con la etiqueta «Consultas sitio» en su Gmail personal, por el asunto de los mails, y usar `generate_lead` en GA4 para saber el origen. **Descartado:** una planilla con cada envío y no medir.
+- **Pendiente:** que Diego cree el filtro y reste los mails «PRUEBA» del 12/12.
+- **Sin resolver:** quién arma y manda el diagnóstico gratuito que el sitio promete por mail.
+
+### Tag Manager en borrador (sesiones f310a243 y 0d108779)
+- GA4 no recibía `generate_lead`: solo `page_view`, `scroll` y `form_start`.
+- Borrador de 7 cambios en `GTM-NV3FT6SL`: dos variables (`DLV - lead_type`, `DLV - lead_topic`), dos disparadores y dos etiquetas de GA4 hacia `G-K6DN2Y5TMN`. La de interacciones excluye `generate_lead`, así que no se cuenta doble.
+- Probado en vista previa con los dos formularios y revisado por una segunda sesión. **No publicado:** lo decide Diego. En vivo sigue la versión 2 del 21/04.
+- Dos sesiones editaron el contenedor a la vez. Diego dijo que siguiera una y la otra revisara después. Quedó un activador duplicado sin uso (`Evento - generate_lead`). En ese cruce el campo del ID llegó a mostrar otra propiedad de GA4, que no se guardó.
+- Quedaron 2 `generate_lead` de prueba en GA4, los de la vista previa.
+- Límite: la etiqueta de interacciones manda los eventos sin parámetros.
+
+### SmartCode de Probeta en una rama, sin publicar (sesión f310a243)
+- El conector de Probeta de Claude no conectó. El SmartCode salió del tag `respaldo-sitio-en-vivo-2026-11-21` y se apuntó a `c-probeta.diegourfeig.com`, donde vive ahora el collector.
+- Commit `620b441` en `sesion/probeta-smartcode` (parte de `claude/keen-feynman-daa3da`): solo cambia `index.html`. Probado en local. La rama está solo en la Mac de Diego.
+- **No se subió** porque Probeta tiene activas una encuesta NPS de prueba que le aparece a todos los visitantes a los 10 segundos, la campaña vieja `DU-1_Home_Prueba`, mapas de calor al 100 % y grabaciones al 20 %. Además, la métrica de formularios de Probeta apunta al dominio sin `www` y solo a contacto.
+- Quedó sin respuesta de Diego: pausar la encuesta y la campaña y subir, subirlo tal cual, o no instalarlo todavía (no hay test planeado).
+
+### Oficina 3D en pausa (sesión 0d108779)
+- **Decisión:** la oficina 3D queda en pausa hasta tener consultas medidas desde los formularios; la rama `claude/ecstatic-antonelli-e78ee1` se conserva. **Descartado:** seguirla ahora (suma un frente sin usuarios) y borrarla (se puede retomar).
+
+### Estadio y rutina del blog (sesiones 7bc090c9 y aec2b082)
+- Diego confirmó desde la Mesa de mando que el sitio está en producción; en el tablero figura «en uso».
+- La sesión 7bc090c9 dejó `prueba-formularios.md` sin commitear en el checkout principal. Quedó viejo después de la activación de Formsubmit.
+- La corrida de la rutina del 12/12 falló por red (`ENOTFOUND`) y no hizo nada.
+
+## 2026-12-11
+
+### Rutina del blog del 11/12 (sesión 7bc090c9)
+- No publicó ni redactó: sin «OK blog» desde el 01/12. Usó los scripts del worktree `keen-feynman-daa3da`, porque el checkout principal no los tiene.
+
 ## 2026-11-30
 
 ### Rutina de episodios del 30/11 (sesión 2dadf47b)
